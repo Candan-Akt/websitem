@@ -1,0 +1,312 @@
+/* Genel Ayarlar */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #f7f8fa;
+  color: #333;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e1e2f;
+  padding: 15px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar .logo {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+}
+.navbar ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.navbar ul li a:hover {
+  color: #00bcd4;
+}
+.navbar.scrolled {
+  background: rgba(30,30,47,0.95);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(270deg, #4a00e0, #8e2de2, #00bcd4);
+  background-size: 600% 600%;
+  animation: gradientFlow 10s ease infinite;
+  color: #fff;
+  padding: 100px 20px;
+  text-align: center;
+}
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  background: #00bcd4;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: #0191a3;
+}
+
+/* Hizmetler */
+.services { padding: 80px 20px; background: #f0f0f0; text-align: center; }
+.services h2 { font-size: 2.5rem; margin-bottom: 40px; color: #1e1e2f; }
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+}
+.service-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 30px 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+.service-card i {
+  font-size: 3rem;
+  color: #00bcd4;
+  margin-bottom: 20px;
+}
+.service-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+.service-card p { color: #555; font-size: 1rem; line-height: 1.5; }
+
+/* Üyelik */
+.auth {
+  text-align: center;
+  padding: 40px 20px;
+  background: #f0f0f0;
+  margin: 40px auto;
+  max-width: 400px;
+  border-radius: 10px;
+}
+.auth input {
+  display: block;
+  width: 80%;
+  margin: 10px auto;
+  padding: 10px;
+  font-size: 1rem;
+}
+.auth button {
+  margin: 5px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+#authMessage { margin-top: 10px; font-weight: bold; }
+
+/* Mağaza / Ürünler */
+.product-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+.product { background: #fff; border-radius: 12px; padding: 20px; text-align: center; box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+.product img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 15px; }
+.product h3 { margin: 0 0 10px; }
+.product .price { font-weight: bold; margin-bottom: 10px; }
+.product button { padding: 10px 20px; background:#00bcd4; color:#fff; border:none; border-radius:6px; cursor:pointer; transition:0.3s;}
+.product button:hover { background:#0191a3; }
+
+/* Sepet İkonu */
+#cartIcon { position: fixed; top: 60px; right: 20px; background:#00bcd4; color:#fff; padding:10px 15px; border-radius:50px;
+   cursor:pointer; font-size:18px; z-index:300; display:flex; align-items:center; gap:8px; box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+#cartIcon:hover { background:#0191a3; }
+#cartCount { background:#fff; color:#00bcd4; padding:4px 8px; border-radius:50%; font-weight:bold; }
+
+/* Kayar Sepet */
+.slide-cart { position:fixed; top:0; right:-350px; width:350px; height:100%; background:#fff; box-shadow:-3px 0 10px rgba(0,0,0,0.2); transition:right 0.4s ease; z-index:500; display:flex; flex-direction:column;}
+.slide-cart.active { right:0; }
+.cart-header { display:flex; justify-content:space-between; align-items:center; background:#00bcd4; color:#fff; padding:15px; font-size:20px; }
+.close-cart { font-size:28px; cursor:pointer; }
+#cartItems { list-style:none; padding:20px; flex:1; overflow-y:auto; }
+#cartItems li { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #ccc; }
+.removeItem { background:red; color:#fff; border:none; cursor:pointer; padding:3px 8px; border-radius:5px; }
+.cart-footer { padding:20px; border-top:1px solid #ddd; }
+.checkoutBtn { width:100%; padding:12px; background:#00bcd4; color:#fff; border:none; font-size:18px; cursor:pointer; border-radius:8px;}
+.checkoutBtn:hover { background:#0191a3; }
+
+/* Modal */
+.modal { display:none; position:fixed; z-index:200; left:0; top:0; width:100%; height:100%; background: rgba(0,0,0,0.8); }
+.modal-content { display:block; margin:80px auto 20px; width:80%; max-width:800px; border-radius:10px; }
+#caption { color:#fff; text-align:center; font-size:1.2rem; margin-bottom:40px; padding:0 20px; }
+#closeBtn { position:absolute; top:30px; right:50px; color:white; font-size:35px; font-weight:bold; cursor:pointer; }
+#closeBtn:hover { color:#ccc; }
+
+/* Yukarı Çık */
+#backToTop { position:fixed; bottom:30px; right:30px; font-size:22px; padding:10px 14px; border:none; 
+  border-radius:50%; background:#00bcd4; color:white; cursor:pointer; display:none; box-shadow:0 3px 6px rgba(0,0,0,0.3); transition:opacity 0.3s ease; z-index:300; }
+#backToTop:hover { background:#0191a3; }
+
+/* Mobil Menü */
+@media (max-width:768px){
+  .navbar ul { position:absolute; top:65px; right:0; background:#1e1e2f; width:100%; flex-direction:column; align-items:center; gap:15px; padding:20px 0; display:none;}
+  .navbar ul.active { display:flex; animation: slideDown 0.3s ease; }
+  @keyframes slideDown { from{opacity:0; transform:translateY(-10px);} to{opacity:1; transform:translateY(0);} }
+  .menu-toggle { display:block; }
+}
+/* Blog */
+.blog {
+  padding: 80px 20px;
+  background: #f7f8fa;
+  text-align: center;
+}
+
+.blog h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: #1e1e2f;
+}
+
+.blog-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.blog-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s;
+}
+
+.blog-card:hover {
+  transform: translateY(-5px);
+}
+
+.blog-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.blog-card h3 {
+  font-size: 1.3rem;
+  margin: 15px;
+}
+
+.blog-card p {
+  font-size: 1rem;
+  margin: 0 15px 15px;
+  color: #555;
+}
+
+.blog-card button {
+  margin: 0 15px 15px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #00bcd4;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.blog-card button:hover {
+  background: #0191a3;
+}
+
+/* Mobil uyum */
+@media (max-width:768px){
+  .blog-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* Portfolio / Projeler */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.project {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+}
+
+.project img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
+
+.project h3 {
+  font-size: 1.2rem;
+  margin: 15px;
+}
+/* İletişim Bölümü */
+.contact {
+  background: #f0f0f0;      /* Arka plan rengi */
+  text-align: center;        /* Yazıyı ortala */
+  padding: 80px 20px;        /* Üst-alt ve sağ-sol boşluk */
+  margin: 60px auto 0;       /* Üstten boşluk, ortalama */
+  border-radius: 10px;       /* Köşeleri yuvarla */
+  max-width: 1100px;         /* İçerik genişliği sınırlı */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Hafif gölge */
+}
+
+.contact h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #1e1e2f;
+}
+
+.contact p {
+  font-size: 1.2rem;
+  color: #555;
+}
