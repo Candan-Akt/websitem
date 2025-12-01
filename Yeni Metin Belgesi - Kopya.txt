@@ -1,0 +1,15 @@
+ben vscode programında html,css ve javascript ayrı ayrı yazarak  web tasarım dersi anlatıyorum html ve css anlattım javascript anlatıyorum şimdi programlama şeklinde değil web site hazırlama ağırlıklı etkileşimli güzel web site tasaralatmak istiyorum bana yardım eder misin
+
+
+
+33dbbAkesXfu
+
+
+<nav class="navbar">
+    <div class="logo">Benim Portföyüm</div>
+    <ul>
+      <li><a href="#about">Hakkımda</a></li>
+      <li><a href="#portfolio">Projeler</a></li>
+      <li><a href="#contact">İletişim</a></li>
+    </ul>
+  </nav> 
